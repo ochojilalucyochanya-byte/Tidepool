@@ -12,9 +12,28 @@ A live bar at the top shows the current ledger, network DeFi TVL, DEX volume, an
 
 Figures were pulled live at build time from DefiLlama and the Stellar Horizon API (Stellar chain TVL $185.1M; ledger #65,834,132; USDC: 2,620,709 holder accounts, $264.7M supply). Wallet/ramp figures (LOBSTR 1M+ users, MoneyGram 480,000+ locations / 170+ countries) are the companies' own published numbers and are labelled as such on the cards.
 
-## Run it
+## Setup
 
-Open `index.html` in a browser — it's a single self-contained file, no build step.
+### View the site
+
+Open `index.html` in any modern browser — no build step, no install. The live stats bar refreshes from Horizon and DefiLlama, so it needs an internet connection.
+
+### Host it with GitHub Pages (free)
+
+1. On GitHub, open this repo → **Settings** → **Pages**.
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+3. Choose branch **main** and folder **/ (root)**, then **Save**.
+4. After a minute or two, the site is live at `https://silver257-web.github.io/stellar-app-directory/`.
+
+### Run it locally
+
+```bash
+git clone https://github.com/silver257-web/stellar-app-directory.git
+cd stellar-app-directory
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000 in your browser.
 
 ## Part of the Stellar Soroban Hub set
 
