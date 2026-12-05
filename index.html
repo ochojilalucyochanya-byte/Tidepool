@@ -169,6 +169,16 @@
         border-radius: 9px; padding: 9px 16px; min-height: 40px;
       }
       .visit:hover { filter: brightness(1.08); }
+
+      /* ---------- on-chain contracts ---------- */
+      .contracts { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 2px; }
+      .c-head { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
+      .c-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; text-decoration: none; padding: 3px 0; }
+      .c-row:hover .c-addr { text-decoration: underline; }
+      .c-label { font-size: 13px; color: var(--ink-2); }
+      .c-addr { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--accent); white-space: nowrap; }
+      .c-note { font-size: 13px; color: var(--ink-3); margin: 2px 0 0; }
+      .c-docs { font-size: 13px; font-weight: 600; margin-top: 4px; }
       .empty { text-align: center; color: var(--ink-3); padding: 48px 20px; font-size: 15px; }
 
       /* ---------- sources ---------- */
@@ -204,7 +214,7 @@
       <section class="hero">
         <h1>What's actually being used on Stellar</h1>
         <p class="lede">A directory of the apps people really transact with on the Stellar network and its Soroban smart-contract platform — each one shown with the on-chain numbers that prove it: value locked, trading volume, and how the numbers are moving.</p>
-        <p class="note">The bar at the top refreshes live from Horizon and DefiLlama when you open the page. Per-app figures are a dated snapshot (Dec 5, 2026) from the same sources — open an app's own site for its real-time dashboard.</p>
+        <p class="note">The bar at the top refreshes live from Horizon and DefiLlama when you open the page. Per-app figures are a dated snapshot (Dec 5, 2026) from the same sources — open an app's own site for its real-time dashboard. Each card also shows the app's real deployed mainnet contract addresses, each linked to its page on Stellar Expert so you can verify it on-chain; where a project hasn't published an address, the card says so and links to its docs instead.</p>
       </section>
 
       <section class="chart-block" aria-labelledby="chartH">
@@ -241,6 +251,7 @@
           <li>DeFi figures: DefiLlama's Stellar chain tracking (TVL, DEX volume, 7-day change), pulled Dec 5, 2026.</li>
           <li>Network figures: Stellar Horizon API — latest ledger, USDC asset record (issuer GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN).</li>
           <li>Network-wide activity: Allium research via Stellar.org counts ~95.9M Stellar transactions a month (data through Feb 2026).</li>
+          <li>Contract addresses: Soroswap and Blend addresses as supplied and verified on-chain; DeFindex's Vault Factory from docs.defindex.io; the AQUA issuer from aqua.network's own stellar.toml. Every address links to Stellar Expert so you can check it yourself. Where a project publishes no address (Curve, Huma, Phoenix, Templar) or its addresses couldn't be verified against an official source (Sushi), or it has none (the wallets, MoneyGram, the built-in DEX/AMM), the card says so plainly instead of showing one.</li>
           <li>Wallet and ramp figures (users, locations, countries) are the companies' own published numbers, labelled as such on each card.</li>
           <li>Listing an app is not an endorsement, and none of this is financial advice. Figures move constantly — that's the point of the live bar.</li>
         </ul>
@@ -260,77 +271,117 @@
           byline: "Blend Capital · lending protocol",
           desc: "Permissionless lending on Soroban: anyone can create a lending pool for Stellar assets, and a shared backstop pool absorbs bad debt. It is the engine inside several wallet “earn” features.",
           tvl: 97999068, vol: null, chg7: 3.4,
-          url: "https://www.blend.capital"
+          url: "https://www.blend.capital",
+          contracts: [
+            { label: "BLND token", addr: "CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY" },
+            { label: "Emitter", addr: "CCOQM6S7ICIUWA225O5PSJWUBEMXGFSSW2PQFO6FP4DQEKMS5DASRGRR" },
+            { label: "Backstop", addr: "CAQQR5SWBXKIGZKPBZDH3KM5GQ5GUTPKB7JAFCINLZBC5WXPJKRG3IM7" },
+            { label: "Pool Factory", addr: "CDSYOAVXFY7SM5S64IZPPPYB4GVGGLMQVFREPSQQEZVIWXX5R23G4QSU" },
+            { label: "Fixed lending pool", addr: "CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD" }
+          ]
         },
         {
           name: "Aquarius", initials: "Aq", cat: "Trading", tech: "Classic Stellar",
           byline: "Aqua Network · AMM & liquidity layer",
           desc: "An automated market maker layered over the built-in Stellar DEX. AQUA token holders vote on which trading pairs receive liquidity rewards, directing where depth builds on the network.",
           tvl: 32866978, vol: 2626628, chg7: -5.7,
-          url: "https://aqua.network"
+          url: "https://aqua.network",
+          contractNote: "Aquarius runs on classic Stellar — it has no Soroban contracts. Its token is a classic asset, identified by its issuer account (from aqua.network's own stellar.toml):",
+          contracts: [
+            { label: "AQUA token issuer", addr: "GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA", href: "https://stellar.expert/explorer/public/asset/AQUA-GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA" }
+          ]
         },
         {
           name: "DeFindex", initials: "Df", cat: "Yield", tech: "Soroban",
           byline: "DeFindex · yield vault infrastructure",
           desc: "Yield vaults that other wallets and apps plug into, so their users earn on stablecoin balances without leaving the app they already use. Built for Latin American fintechs first.",
           tvl: 17654132, vol: null, chg7: -1.2,
-          url: "https://www.defindex.io/"
+          url: "https://www.defindex.io/",
+          contracts: [
+            { label: "Vault Factory", addr: "CDKFHFJIET3A73A2YN4KV7NSV32S6YGQMUFH3DNJXLBWL4SKEGVRNFKI" }
+          ]
         },
         {
           name: "Sushi", initials: "Su", cat: "Trading", tech: "Soroban",
           byline: "SushiSwap · multichain DEX",
           desc: "The long-running multichain exchange's Soroban deployment: token swaps and liquidity pools for Stellar assets, run through the same interface Sushi users know from other chains.",
           tvl: 16164182, vol: 274469, chg7: -0.3,
-          url: "https://sushi.com/"
+          url: "https://sushi.com/",
+          contractNote: "Sushi's contract addresses aren't shown here — they couldn't be verified against an official source.",
+          docsUrl: "https://docs.sushi.com",
+          docsLabel: "Sushi's official documentation"
         },
         {
           name: "Templar", initials: "Te", cat: "Lending", tech: "Soroban",
           byline: "Templar · Bitcoin-collateral lending",
           desc: "Borrow stablecoins against Bitcoin without giving up custody of the BTC, using privacy-preserving “Cypher Lending” pools. Stellar is its largest chain by value locked.",
           tvl: 12509437, vol: null, chg7: -7.1,
-          url: "https://www.templarfi.org/"
+          url: "https://www.templarfi.org/",
+          contractNote: "Templar's lending markets run on NEAR; its Stellar side is a set of curated vaults rather than one headline contract.",
+          docsUrl: "https://docs.templarfi.org/guide/print.html",
+          docsLabel: "Contract addresses in Templar's docs"
         },
         {
           name: "Stellar DEX (SDEX)", initials: "Sx", cat: "Trading", tech: "Built into Stellar",
           byline: "The network itself · on-chain order book",
           desc: "The exchange built into the Stellar protocol since day one: every account can place orders and trade any asset pair on the on-chain order book — no smart contract required. Still the network's busiest venue.",
           tvl: 9988747, vol: 3990707, chg7: -15.0,
-          url: "https://developers.stellar.org/docs/learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools"
+          url: "https://developers.stellar.org/docs/learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools",
+          contractNote: "The DEX itself is built into the protocol — no contract of its own. These are the Stellar Asset Contracts for the network's two most-traded assets:",
+          contracts: [
+            { label: "XLM asset contract", addr: "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA" },
+            { label: "USDC asset contract", addr: "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75" }
+          ]
         },
         {
           name: "Stellar AMM", initials: "Am", cat: "Trading", tech: "Built into Stellar",
           byline: "The network itself · liquidity pools",
           desc: "Constant-product liquidity pools built into the protocol itself. They quote prices to the SDEX order book, so path payments can route through pool liquidity automatically.",
           tvl: 4364586, vol: 485670, chg7: -26.0,
-          url: "https://developers.stellar.org/docs/learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools#automated-market-makers-amms"
+          url: "https://developers.stellar.org/docs/learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools#automated-market-makers-amms",
+          contractNote: "Built into the Stellar protocol itself — its liquidity pools have no Soroban contract address."
         },
         {
           name: "Huma", initials: "Hu", cat: "Payments & RWA", tech: "Soroban",
           byline: "Huma Finance · PayFi network",
           desc: "Finances real-world payment flows: businesses borrow against settlement receivables and lenders earn the yield. Its Stellar deployment plugs PayFi liquidity into Stellar's payment rails.",
           tvl: 2729245, vol: null, chg7: 4.8,
-          url: "https://app.huma.finance"
+          url: "https://app.huma.finance",
+          contractNote: "Huma hasn't published a mainnet Soroban contract address for its Stellar deployment.",
+          docsUrl: "https://docs.huma.finance",
+          docsLabel: "Huma's documentation"
         },
         {
           name: "Curve", initials: "Cu", cat: "Trading", tech: "Soroban",
           byline: "Curve Finance · stablecoin swaps",
           desc: "Curve's StableSwap pools deployed on Soroban: low-slippage swaps between pegged assets such as USDC and EURC, the kind of plumbing stablecoin payments quietly depend on.",
           tvl: 1498680, vol: 42466, chg7: 0.0,
-          url: "https://stellar.curve.finance"
+          url: "https://stellar.curve.finance",
+          contractNote: "Curve hasn't published the contract addresses for its Stellar StableSwap deployment yet.",
+          docsUrl: "https://news.curve.finance/curve-is-live-on-stellar/",
+          docsLabel: "Curve's Stellar launch post"
         },
         {
           name: "Soroswap", initials: "So", cat: "Trading", tech: "Soroban",
           byline: "Soroswap Finance · Soroban-native AMM",
           desc: "The first automated market maker built natively for Soroban, now with an aggregator that routes each swap across Stellar's liquidity sources to find a better price.",
           tvl: 941010, vol: 26810, chg7: -4.3,
-          url: "https://soroswap.finance/"
+          url: "https://soroswap.finance/",
+          contracts: [
+            { label: "Router", addr: "CAG5LRYQ5JVEUI5TEID72EYOVX44TTUJT5BQR2J6J77FH65PCCFAJDDH" },
+            { label: "Factory", addr: "CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2" },
+            { label: "Aggregator v3", addr: "CARVQXFP4JF5ELLXUMQ6DALR346YVGBMQOHB4ENA7SSVXAYABXLBDDC4" }
+          ]
         },
         {
           name: "Phoenix", initials: "Ph", cat: "Trading", tech: "Soroban",
           byline: "Phoenix DeFi Hub · DEX & liquidity",
           desc: "A community-built Soroban DeFi hub — DEX, liquidity pools and a multihop router — developed in the open as shared infrastructure for other Stellar apps to build on.",
           tvl: 49027, vol: null, chg7: 1.5,
-          url: "https://www.phoenix-hub.io/"
+          url: "https://www.phoenix-hub.io/",
+          contractNote: "Phoenix doesn't publish one headline contract address — its factory, pools and multihop contracts are all open source.",
+          docsUrl: "https://github.com/Phoenix-Protocol-Group/phoenix-contracts/releases",
+          docsLabel: "Phoenix contracts repo"
         },
         {
           name: "Varial", initials: "Va", cat: "Wallets", tech: "Soroban-ready",
@@ -342,7 +393,8 @@
             { label: "Platforms", value: "Browser · iOS · Android", small: true },
             { label: "Wallet fees", value: "$0", small: false }
           ],
-          url: "https://varialwallet.com/"
+          url: "https://varialwallet.com/",
+          contractNote: "A wallet app — it has no Soroban contract of its own; it signs transactions to the contracts listed on the other cards."
         },
         {
           name: "LOBSTR", initials: "Lo", cat: "Wallets", tech: "Classic Stellar",
@@ -355,7 +407,8 @@
             { label: "Platforms", value: "iOS · Android · Web", small: true }
           ],
           statsNote: "Users figure is company-reported.",
-          url: "https://play.google.com/store/apps/details?id=com.lobstr.client&hl=en&gl=US"
+          url: "https://play.google.com/store/apps/details?id=com.lobstr.client&hl=en&gl=US",
+          contractNote: "A wallet app — it has no Soroban contract of its own; it signs transactions to the contracts listed on the other cards."
         },
         {
           name: "MoneyGram Ramps", initials: "Mg", cat: "Payments & Ramps", tech: "Stellar network",
@@ -368,7 +421,8 @@
             { label: "Cash-in", value: "25+ countries", small: true }
           ],
           statsNote: "Figures from MoneyGram's Ramps site.",
-          url: "https://xramps.moneygram.com/"
+          url: "https://xramps.moneygram.com/",
+          contractNote: "A cash on/off-ramp service, not a smart-contract protocol — payouts settle as USDC on Stellar (its asset contract is on the Stellar DEX card)."
         }
       ];
 
@@ -416,6 +470,22 @@
         var arrow = v > 0 ? "▲ " : (v < 0 ? "▼ " : "");
         return '<span class="' + cls + '">' + arrow + Math.abs(v).toFixed(1) + "%</span>";
       }
+      function contractsHtml(a) {
+        if (!a.contracts && !a.contractNote) return "";
+        var rows = "";
+        if (a.contracts) {
+          rows = a.contracts.map(function (c) {
+            var href = c.href || ("https://stellar.expert/explorer/public/contract/" + c.addr);
+            var short = c.addr.slice(0, 6) + "…" + c.addr.slice(-6);
+            return '<a class="c-row" href="' + href + '" target="_blank" rel="noopener" title="' + c.addr + ' — view on Stellar Expert">' +
+              '<span class="c-label">' + c.label + '</span><span class="c-addr">' + short + "</span></a>";
+          }).join("");
+        }
+        var note = a.contractNote ? '<p class="c-note">' + a.contractNote + "</p>" : "";
+        var docs = a.docsUrl ? '<a class="c-docs" href="' + a.docsUrl + '" target="_blank" rel="noopener">' + a.docsLabel +
+          ' <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>' : "";
+        return '<div class="contracts"><span class="c-head">On-chain · mainnet</span>' + rows + note + docs + "</div>";
+      }
       function cardHtml(a) {
         var stats;
         if (a.stats) {
@@ -438,6 +508,7 @@
           '<span class="badge' + (a.tech === "Soroban" ? " soroban" : "") + '">' + a.tech + "</span></div>" +
           '<p class="desc">' + a.desc + "</p>" +
           stats +
+          contractsHtml(a) +
           '<div class="card-links"><a class="visit" href="' + a.url + '" target="_blank" rel="noopener">Visit ' + a.name +
           ' <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>' +
           "</article>";
