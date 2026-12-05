@@ -4,7 +4,9 @@ A live directory of apps built on Stellar and Soroban, with real on-chain stats 
 
 ## About
 
-This repo is the Stellar App Directory website. It's for anyone who wants to see what's actually built and used on Stellar and Soroban: 14 real apps with value locked, trading volume and 7-day movement, plus a live bar of network stats (ledger, DeFi TVL, DEX volume, USDC holders).
+This repo is the Stellar App Directory website — a live directory of what's actually built and used on Stellar and Soroban: 14 real apps with value locked, trading volume and 7-day movement, plus a live bar of network stats (ledger, DeFi TVL, DEX volume, USDC holders).
+
+Built by Tidepool.
 
 ## What it does
 
