@@ -2,6 +2,10 @@
 
 A live directory of apps built on Stellar and Soroban, with real on-chain stats so people can see what's actually being used.
 
+## About
+
+This repo is the Stellar App Directory website. It's for anyone who wants to see what's actually built and used on Stellar and Soroban: 14 real apps with value locked, trading volume and 7-day movement, plus a live bar of network stats (ledger, DeFi TVL, DEX volume, USDC holders).
+
 ## What it does
 
 14 real apps — Blend, Aquarius, DeFindex, Sushi, Templar, the built-in Stellar DEX and AMM, Huma, Curve, Soroswap, Phoenix, the Varial wallet (formerly Freighter), LOBSTR, and MoneyGram Ramps — each with value locked, 24h trading volume, and 7-day movement.
@@ -12,20 +16,28 @@ A live bar at the top shows the current ledger, network DeFi TVL, DEX volume, an
 
 Figures were pulled live at build time from DefiLlama and the Stellar Horizon API (Stellar chain TVL $185.1M; ledger #65,834,132; USDC: 2,620,709 holder accounts, $264.7M supply). Wallet/ramp figures (LOBSTR 1M+ users, MoneyGram 480,000+ locations / 170+ countries) are the companies' own published numbers and are labelled as such on the cards.
 
-## Setup
+## Deploy
 
-### View the site
+This site is a single static file, so any static host works — no build step, no server.
 
-Open `index.html` in any modern browser — no build step, no install. The live stats bar refreshes from Horizon and DefiLlama, so it needs an internet connection.
-
-### Host it with GitHub Pages (free)
+### GitHub Pages (free)
 
 1. On GitHub, open this repo → **Settings** → **Pages**.
 2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
 3. Choose branch **main** and folder **/ (root)**, then **Save**.
 4. After a minute or two, the site is live at `https://silver257-web.github.io/stellar-app-directory/`.
 
-### Run it locally
+### Vercel (free)
+
+Import this repo at [vercel.com/new](https://vercel.com/new) — no framework preset or build command needed. Vercel gives it a live URL automatically.
+
+### Netlify (free)
+
+Drag the repo folder onto [app.netlify.com/drop](https://app.netlify.com/drop), or import the repo — no build command needed.
+
+## Run it locally
+
+Open `index.html` in any modern browser, or serve it with:
 
 ```bash
 git clone https://github.com/silver257-web/stellar-app-directory.git
@@ -33,7 +45,7 @@ cd stellar-app-directory
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000 in your browser.
+Then open http://localhost:8000 in your browser. The live stats bar refreshes from Horizon and DefiLlama, so it needs an internet connection.
 
 ## Part of the Stellar Soroban Hub set
 
