@@ -6,10 +6,6 @@ A live directory of apps built on Stellar and Soroban, with real on-chain number
 
 The Stellar App Directory answers one question: what is actually built on Stellar, and is anyone using it? It lists 14 real apps — Blend, Aquarius, DeFindex, Sushi, Templar, the built-in Stellar DEX and AMM, Huma, Curve, Soroswap, Phoenix, the Varial wallet (formerly Freighter), LOBSTR, and MoneyGram Ramps — each with value locked, 24h trading volume, and 7-day movement. A live bar across the top shows the current ledger, network DeFi TVL, DEX volume, and USDC holders, refreshing from Horizon and DefiLlama when the page opens. Per-app figures are a clearly dated Dec 5, 2026 snapshot from the same sources. The registry behind the directory is a Soroban contract, `app-directory-registry`: the admin registers apps by name with their Soroban contract address and category, and anyone can look an app up or list them all. The contract is in this repo as source code; it has not been deployed, so there is no contract address yet.
 
-<img src="frontend/assets/logo.jpg" alt="Tidepool logo" width="200">
-
-Built by Tidepool.
-
 ## What it does
 
 14 real apps — Blend, Aquarius, DeFindex, Sushi, Templar, the built-in Stellar DEX and AMM, Huma, Curve, Soroswap, Phoenix, the Varial wallet (formerly Freighter), LOBSTR, and MoneyGram Ramps — each with value locked, 24h trading volume, and 7-day movement.
@@ -80,3 +76,5 @@ cp .env.example .env
 - Raincover
 - Encore
 - Mutual
+
+Built by Tidepool.
