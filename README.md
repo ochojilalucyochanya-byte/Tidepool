@@ -57,3 +57,25 @@ Then open http://localhost:8000 in your browser. The live stats bar refreshes fr
 - Soroban Starter Studio
 - Stellar App Directory (this repo)
 - Stellar Payments Demo
+
+## Contracts (Rust)
+
+`contracts/` holds the AppRegistry contract (`app-directory-registry`), the on-chain registry behind this directory: the admin registers apps by name with their Soroban contract address and category (e.g. "DeFi", "Payments", "Wallet"), and anyone can look an app up or list them all in registration order. Admin-only functions are `register_app`, `update_app`, and `remove_app`; `get_app` and `list_apps` are open reads, and `app_count` reports how many apps are registered. It also emits events when an app is registered, updated, or removed.
+
+Test it with:
+
+```bash
+cd contracts && cargo test
+```
+
+The contract is included as source only and is NOT yet deployed — there is no contract address for it anywhere in this repo. The registry stores real contract addresses supplied at registration time; the registry itself has no address until it is deployed.
+
+## Environment
+
+Copy `.env.example` to `.env` and fill in the values:
+
+```bash
+cp .env.example .env
+```
+
+`.env` is gitignored and never committed. `CONTRACT_ID` stays empty until the contract is deployed.

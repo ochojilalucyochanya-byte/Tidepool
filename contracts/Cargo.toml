@@ -1,0 +1,25 @@
+[package]
+name = "app-directory-registry"
+version = "0.1.0"
+edition = "2021"
+description = "Stellar App Directory AppRegistry — the on-chain registry behind the directory: the admin registers apps by name with their Soroban contract address and category, and anyone can look an app up or list them all in registration order."
+license = "Apache-2.0"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = "30.0.0"
+
+[dev-dependencies]
+soroban-sdk = { version = "30.0.0", features = ["testutils"] }
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = false
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true
