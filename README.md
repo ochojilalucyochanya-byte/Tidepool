@@ -1,12 +1,12 @@
 # Stellar App Directory
 
-A live directory of apps built on Stellar and Soroban, with real on-chain stats so people can see what's actually being used.
+A live directory of apps built on Stellar and Soroban, with real on-chain numbers — so you can see what's actually being used, not just what's been announced.
 
 ## About
 
-This repo is the Stellar App Directory website — a live directory of what's actually built and used on Stellar and Soroban: 14 real apps with value locked, trading volume and 7-day movement, plus a live bar of network stats (ledger, DeFi TVL, DEX volume, USDC holders).
+The Stellar App Directory answers one question: what is actually built on Stellar, and is anyone using it? It lists 14 real apps — Blend, Aquarius, DeFindex, Sushi, Templar, the built-in Stellar DEX and AMM, Huma, Curve, Soroswap, Phoenix, the Varial wallet (formerly Freighter), LOBSTR, and MoneyGram Ramps — each with value locked, 24h trading volume, and 7-day movement. A live bar across the top shows the current ledger, network DeFi TVL, DEX volume, and USDC holders, refreshing from Horizon and DefiLlama when the page opens. Per-app figures are a clearly dated Dec 5, 2026 snapshot from the same sources. The registry behind the directory is a Soroban contract, `app-directory-registry`: the admin registers apps by name with their Soroban contract address and category, and anyone can look an app up or list them all. The contract is in this repo as source code; it has not been deployed, so there is no contract address yet.
 
-<img src="assets/logo.jpg" alt="Tidepool logo" width="200">
+<img src="frontend/assets/logo.jpg" alt="Tidepool logo" width="200">
 
 Built by Tidepool.
 
@@ -20,43 +20,30 @@ A live bar at the top shows the current ledger, network DeFi TVL, DEX volume, an
 
 Figures were pulled live at build time from DefiLlama and the Stellar Horizon API (Stellar chain TVL $185.1M; ledger #65,834,132; USDC: 2,620,709 holder accounts, $264.7M supply). Wallet/ramp figures (LOBSTR 1M+ users, MoneyGram 480,000+ locations / 170+ countries) are the companies' own published numbers and are labelled as such on the cards.
 
+## Layout
+
+- `frontend/` — the website: `index.html`, `css/style.css`, `js/main.js`, `assets/logo.jpg`, `assets/logo-white.png`
+- `contracts/` — the Soroban AppRegistry contract (`app-directory-registry`, soroban-sdk 30.0.0)
+- `.env.example` — public config template; copy it to `.env` and never commit the real one
+- `README.md` — this file
+
 ## Deploy
 
-This site is a single static file, so any static host works — no build step, no server.
+The site is a static site — no build step, no server — and the files a host needs are all in `frontend/`:
 
-### GitHub Pages (free)
-
-1. On GitHub, open this repo → **Settings** → **Pages**.
-2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-3. Choose branch **main** and folder **/ (root)**, then **Save**.
-4. After a minute or two, the site is live at `https://silver257-web.github.io/app-directory/`.
-
-### Vercel (free)
-
-Import this repo at [vercel.com/new](https://vercel.com/new) — no framework preset or build command needed. Vercel gives it a live URL automatically.
-
-### Netlify (free)
-
-Drag the repo folder onto [app.netlify.com/drop](https://app.netlify.com/drop), or import the repo — no build command needed.
+- **GitHub Pages:** the branch picker only offers the repo root or `/docs`, so use the Static HTML workflow instead — Pages → Build and deployment → GitHub Actions → Static HTML — and set the workflow's upload path to `frontend/`. The site then lives at `https://silver257-web.github.io/app-directory/`.
+- **Vercel:** import the repo at [vercel.com/new](https://vercel.com/new) and set the Root Directory to `frontend/`. No framework preset or build command needed.
+- **Netlify:** set the Publish directory to `frontend/`, or drag the `frontend/` folder onto [app.netlify.com/drop](https://app.netlify.com/drop).
 
 ## Run it locally
 
-Open `index.html` in any modern browser, or serve it with:
-
 ```bash
 git clone https://github.com/silver257-web/app-directory.git
-cd app-directory
+cd app-directory/frontend
 python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000 in your browser. The live stats bar refreshes from Horizon and DefiLlama, so it needs an internet connection.
-
-## Part of the Stellar Soroban Hub set
-
-- Soroban Playground
-- Soroban Starter Studio
-- Stellar App Directory (this repo)
-- Stellar Payments Demo
 
 ## Contracts (Rust)
 
@@ -66,6 +53,7 @@ Test it with:
 
 ```bash
 cd contracts && cargo test
+stellar contract build    # WASM build (wasm32v1-none)
 ```
 
 The contract is included as source only and is NOT yet deployed — there is no contract address for it anywhere in this repo. The registry stores real contract addresses supplied at registration time; the registry itself has no address until it is deployed.
@@ -79,3 +67,16 @@ cp .env.example .env
 ```
 
 `.env` is gitignored and never committed. `CONTRACT_ID` stays empty until the contract is deployed.
+
+## Part of the Stellar Soroban set
+
+- Soroban Playground
+- Soroban Starter Studio
+- Stellar App Directory (this repo)
+- Stellar Payments Demo
+- Heirloom
+- Stub
+- Stronghold
+- Raincover
+- Encore
+- Mutual
